@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #c5c8cd;
+    --text: #000000;
+    --background: #3dcabe;
+
+    --font-editorial: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+    --font-ui: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  :root[data-theme='dark'] {
+    --text: #ffffff;
+    --background: #000000;
+  }
+
+  *:not(.holo-card):not(.holo-card *):not(.refine-frame):not(.refine-frame *),
+  *::before,
+  *::after {
+    border-radius: 0px;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: color 0.35s ease;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--text);
+    color: var(--background);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.5em;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 500px) {
+  .font-ui {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1900px) {
+  .font-ui {
+    font-size: 13px;
+  }
+}
+
+.hero-display-headline {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 13vw;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-0.02em, 0.06em);
+}
+
+@media (min-width: 768px) {
+  .hero-display-headline {
+    font-size: 10.35vw;
+  }
+}
+
+.selected-work-headline {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 16.5vw;
+  line-height: 0.96em;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  transform: translate(-0.03em, 0.06em);
+}
+
+@media (min-width: 768px) {
+  .selected-work-headline {
+    font-size: 11.3889vw;
+  }
+}
+
+.work-row-title {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  text-transform: capitalize;
+}
+
+@media (min-width: 768px) {
+  .work-row-title {
+    font-size: 32px;
+  }
+}
+
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
